@@ -1,24 +1,32 @@
 # FrameFlow Studio
 
-**Empresa:** FrameFlow Tecnologia  
-**Disciplina:** DSAIA — Desenvolvimento de Software Assistido por Inteligência Artificial  
-**Integrantes da Dupla:**
-- Pietro Henrique Camargo Siqueira
-- Queren Hapuque
+Aplicação web desenvolvida no curso **DSAIA** seguindo a metodologia **Spec-Driven Development (SDD)** (*Specify → Plan → Tasks → Implement*) com versionamento contínuo no GitHub e validação humana em cada etapa.
 
----
+## Escopo da Iteração 1
+- **Página inicial pública (`/`)**: apresentação do FrameFlow Studio e navegação para cadastro (`/signup`) e login (`/login`) (com redirecionamento para `/clients` quando há sessão ativa).
+- **Autenticação e sessão**: cadastro e login por e-mail/senha com Supabase Auth, encerramento de sessão (`/auth/signout`) e proteção de rotas privadas.
+- **Gestão dos próprios clientes (`/clients`)**: listagem, criação, edição e exclusão com confirmação, isolando os registros por usuário autenticado (`auth.uid()`) via Row Level Security (RLS).
 
-## 1. Descrição da Ideia
-O FrameFlow Studio é uma plataforma web desenvolvida para auxiliar fotógrafos autônomos e pequenos estúdios na organização de seus trabalhos. Atualmente, muitos profissionais utilizam diferentes ferramentas para controlar clientes, agendamentos e serviços fotográficos, o que pode dificultar o gerenciamento das atividades. A plataforma pretende reunir essas informações em um único ambiente, facilitando o acesso e a organização dos dados. O sistema permitirá cadastrar clientes, gerenciar agendamentos e acompanhar o andamento dos trabalhos. Também contará com um painel inicial que apresentará informações importantes sobre a rotina do fotógrafo. Como resultado, esperamos oferecer uma solução prática que economize tempo e torne a gestão dos serviços fotográficos mais eficiente.
+> **Recorte intencional:** funcionalidades fora da Iteração 1 (como agenda, trabalhos ou dashboard) não fazem parte desta entrega.
 
-## 2. Stack Tecnológica Inicial
-- **IDE:** vsCode
-- **Linguagem:** TypeScript
-- **Framework principal:** Next.js
-- **Biblioteca de interface:** React
-- **Estilização:** Tailwind CSS
-- **Banco de dados e Autenticação:** Supabase (PostgreSQL)
-- **Versionamento:** Git e GitHub
+## Stack Tecnológica
+- **Frontend:** Next.js (App Router), TypeScript e Tailwind CSS
+- **Backend / Banco / Auth:** Supabase (PostgreSQL, Auth e RLS)
+- **Ambiente de desenvolvimento e apoio de IA:** Visual Studio Code e GitHub Copilot (modo Agent), com revisão e validação humana antes do merge na `main`[cite: 3]
 
-## 3. Justificativa Técnica
-A combinação de Next.js, React e TypeScript permite desenvolver uma aplicação web moderna, organizada e com tipagem segura, o que reduz erros na geração de código assistida por IA. O Tailwind CSS facilita a criação de interfaces responsivas, enquanto o Supabase oferece banco de dados PostgreSQL e autenticação prontos, reduzindo a complexidade inicial. O Cursor será utilizado como ambiente de desenvolvimento para aplicar o fluxo de *Spec-Driven Development* (SDD), auxiliando na escrita e revisão do código a partir das especificações. Por fim, o Git e o GitHub garantirão o histórico contínuo de alterações.
+## Rastro SDD no Repositório
+- `.specify/memory/constitution.md` — regras e diretrizes do projeto
+- `specs/001-authentication-clients/spec.md` — especificação funcional e histórias de usuário (US1, US2 e US3)
+- `specs/001-authentication-clients/plan.md` — plano técnico e arquitetura
+- `specs/001-authentication-clients/tasks.md` — lista de tarefas e acompanhamento do progresso
+- `specs/001-authentication-clients/data-model.md` — modelo de dados e restrições da entidade `Client`
+- `specs/001-authentication-clients/contracts/routes-and-data.md` — contratos de rotas e dados
+- `specs/001-authentication-clients/quickstart.md` — roteiro de validação rápida
+
+## Como Clonar, Configurar e Executar Localmente
+
+### 1. Clonar o repositório e instalar dependências
+```bash
+git clone [https://github.com/Pietrohcs/frameflow-studio.git](https://github.com/Pietrohcs/frameflow-studio.git)
+cd frameflow-studio
+npm install
