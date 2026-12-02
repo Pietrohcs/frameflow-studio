@@ -105,13 +105,13 @@
 
 **Purpose**: Complete validation, security review, responsive polish, and documentation updates.
 
-- [ ] T033 [P] Add responsive styling and accessible labels for authentication and client screens in `app/globals.css`, `app/login/page.tsx`, `app/signup/page.tsx`, and `app/clients/page.tsx`
-- [ ] T034 [P] Document local setup and environment variables without secrets in `.env.example` and `README.md`
-- [ ] T035 Review the final RLS migration and verify no public or service-role client bypass exists in `supabase/migrations/<timestamp>_create_clients.sql`
-- [ ] T036 Run the complete quickstart validation scenarios in `specs/001-authentication-clients/quickstart.md`
-- [ ] T037 Run `npm run build` and resolve all compilation errors
-- [ ] T038 Perform two-account RLS tests for select, insert, update, and delete ownership in Supabase
-- [ ] T039 Add no out-of-scope functionality; verify the final UI and routes are limited to landing, authentication, and clients
+- [x] T033 [P] Add responsive styling and accessible labels for authentication and client screens in `app/globals.css`, `app/login/page.tsx`, `app/signup/page.tsx`, and `app/clients/page.tsx`
+- [x] T034 [P] Document local setup and environment variables without secrets in `.env.example` and `README.md`
+- [x] T035 Review the final RLS migration and verify no public or service-role client bypass exists in `supabase/migrations/<timestamp>_create_clients.sql`
+- [x] T036 Run the complete quickstart validation scenarios in `specs/001-authentication-clients/quickstart.md`
+- [x] T037 Run `npm run build` and resolve all compilation errors
+- [x] T038 Perform two-account RLS tests for select, insert, update, and delete ownership in Supabase
+- [x] T039 Add no out-of-scope functionality; verify the final UI and routes are limited to landing, authentication, and clients
 
 ---
 
