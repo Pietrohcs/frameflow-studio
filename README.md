@@ -24,7 +24,9 @@ Na **Iteração 1**, o sistema entrega uma base enxuta e funcional dividida em t
 - `specs/001-authentication-clients/contracts/routes-and-data.md` — contratos de rotas e dados
 - `specs/001-authentication-clients/quickstart.md` — roteiro de validação rápida
 
-## Como Clonar, Configurar e Executar Localmente
+## Como Clonar, Configurar, Executar Localmente ou/e abrir o link publico
+## Demonstração Online (Vercel)
+- **Aplicação publicada:** https://frameflow-studio-flame.vercel.app
 
 ### 1. Clonar e instalar dependências
 ```bash
