@@ -1,21 +1,22 @@
 # FrameFlow Studio
 
-Aplicação web desenvolvida no curso **DSAIA** seguindo a metodologia **Spec-Driven Development (SDD)** (*Specify → Plan → Tasks → Implement*) com versionamento contínuo no GitHub e validação humana em cada etapa.
+O **FrameFlow Studio** é uma aplicação web pensada para fotógrafos autônomos e pequenos estúdios organizarem seu cadastro de clientes com privacidade e isolamento por conta, desenvolvida no curso **DSAIA** sob a metodologia **Spec-Driven Development (SDD)** (*Specify → Plan → Tasks → Implement*).
 
-## Escopo da Iteração 1
-- **Página inicial pública (`/`)**: apresentação do FrameFlow Studio e navegação para cadastro (`/signup`) e login (`/login`) (com redirecionamento para `/clients` quando há sessão ativa).
-- **Autenticação e sessão**: cadastro e login por e-mail/senha com Supabase Auth, encerramento de sessão (`/auth/signout`) e proteção de rotas privadas.
-- **Gestão dos próprios clientes (`/clients`)**: listagem, criação, edição e exclusão com confirmação, isolando os registros por usuário autenticado (`auth.uid()`) via Row Level Security (RLS).
+## Para que Serve e Como Funciona
+Na **Iteração 1**, o sistema entrega uma base enxuta e funcional dividida em três partes:
+1. **Página inicial pública (`/`):** apresenta o FrameFlow Studio e direciona o visitante para criar conta (`/signup`) ou entrar (`/login`) — ou encaminha para `/clients` quando já existe sessão ativa.
+2. **Autenticação e controle de sessão (`/signup`, `/login`, `/auth/signout`):** permite criar conta com e-mail e senha, fazer login, encerrar a sessão e bloquear o acesso direto a rotas privadas quando não há usuário autenticado.
+3. **Gestão dos próprios clientes (`/clients`):** permite que cada fotógrafo autenticado liste, cadastre, edite e exclua (com confirmação) apenas os seus próprios clientes. No banco de dados (Supabase PostgreSQL), o acesso é restringido por `auth.uid()` via **Row Level Security (RLS)**, garantindo que uma conta não veja nem altere os clientes de outra.
 
-> **Recorte intencional:** funcionalidades fora da Iteração 1 (como agenda, trabalhos ou dashboard) não fazem parte desta entrega.
+> **Escopo intencional:** funcionalidades como agenda, controle financeiro, envio/status de fotos ou portal do cliente ficam fora da Iteração 1 e não fazem parte desta entrega.
 
 ## Stack Tecnológica
 - **Frontend:** Next.js (App Router), TypeScript e Tailwind CSS
-- **Backend / Banco / Auth:** Supabase (PostgreSQL, Auth e RLS)
-- **Ambiente de desenvolvimento e apoio de IA:** Visual Studio Code e GitHub Copilot (modo Agent), com revisão e validação humana antes do merge na `main`[cite: 3]
+- **Backend, Banco e Autenticação:** Supabase (PostgreSQL, Auth e RLS)
+- **Ambiente de desenvolvimento e apoio de IA:** Visual Studio Code e GitHub Copilot (modo Agent), com validação humana antes de cada merge na `main`[cite: 3, 4]
 
 ## Rastro SDD no Repositório
-- `.specify/memory/constitution.md` — regras e diretrizes do projeto
+- `.specify/memory/constitution.md` — regras de governança e critérios de pronto do projeto
 - `specs/001-authentication-clients/spec.md` — especificação funcional e histórias de usuário (US1, US2 e US3)
 - `specs/001-authentication-clients/plan.md` — plano técnico e arquitetura
 - `specs/001-authentication-clients/tasks.md` — lista de tarefas e acompanhamento do progresso
@@ -25,8 +26,8 @@ Aplicação web desenvolvida no curso **DSAIA** seguindo a metodologia **Spec-Dr
 
 ## Como Clonar, Configurar e Executar Localmente
 
-### 1. Clonar o repositório e instalar dependências
+### 1. Clonar e instalar dependências
 ```bash
-git clone [https://github.com/Pietrohcs/frameflow-studio.git](https://github.com/Pietrohcs/frameflow-studio.git)
+git clone https://github.com/Pietrohcs/frameflow-studio.git
 cd frameflow-studio
 npm install
